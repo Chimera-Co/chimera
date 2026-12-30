@@ -2,226 +2,6 @@
    scheme, light and dark, applies; this file only adds layout and the documentation typography. */
 
 /* ---------------------------------------------------------------------------
-   Home
-   ------------------------------------------------------------------------- */
-
-.chimera-home__hero {
-    background:
-        radial-gradient(
-            circle at 85% 0%,
-            rgba(var(--chimera-accent-rgb), 0.22),
-            transparent 55%
-        ),
-        var(--chimera-shell);
-    color: var(--chimera-shell-text);
-    border-bottom: 1px solid rgba(var(--chimera-shell-line-rgb), 0.2);
-}
-
-.chimera-home__hero-inner {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    max-width: 72rem;
-    padding: 3rem 1.5rem 3.25rem;
-}
-
-.chimera-home__mark {
-    flex: none;
-}
-
-.chimera-home__title {
-    margin: 0;
-    color: var(--chimera-shell-strong);
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-}
-
-.chimera-home__lead {
-    margin: 0.35rem 0 0.4rem;
-    color: var(--chimera-shell-strong);
-    font-size: 1.25rem;
-}
-
-.chimera-home__sub {
-    max-width: 44rem;
-    margin: 0 0 1.4rem;
-    color: var(--chimera-shell-text);
-}
-
-.chimera-home__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-}
-
-.chimera-home__actions .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-}
-
-.chimera-home__btn-ghost {
-    border: 1px solid rgba(var(--chimera-shell-line-rgb), 0.45);
-    color: var(--chimera-shell-strong);
-    background: transparent;
-}
-
-.chimera-home__btn-ghost:hover,
-.chimera-home__btn-ghost:focus-visible {
-    border-color: var(--chimera-shell-strong);
-    color: var(--chimera-shell-strong);
-    background: rgba(var(--chimera-shell-line-rgb), 0.12);
-}
-
-.chimera-home__body {
-    max-width: 75rem;
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
-}
-
-.chimera-home__body section + section {
-    margin-top: 2.5rem;
-}
-
-.chimera-home__h2 {
-    margin-bottom: 0.35rem;
-    font-size: 1.3rem;
-}
-
-.chimera-home__note {
-    margin-bottom: 1rem;
-    color: var(--chimera-text-muted);
-}
-
-.chimera-home__intro {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 1.25rem;
-}
-
-.chimera-home__panel {
-    padding: 1.5rem;
-    border: 1px solid var(--chimera-border);
-    border-radius: var(--chimera-radius);
-    background: var(--chimera-surface);
-    box-shadow: var(--chimera-shadow);
-}
-
-.chimera-home__panel h2 {
-    font-size: 1.15rem;
-}
-
-.chimera-home__panel--perdedor {
-    border-top: 3px solid var(--chimera-accent);
-}
-
-.chimera-home__panel ul {
-    padding-left: 1.1rem;
-}
-
-.chimera-home__panel li + li {
-    margin-top: 0.35rem;
-}
-
-.chimera-home__more {
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.chimera-home__features {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-    gap: 1rem;
-}
-
-.chimera-home__feature {
-    padding: 1.1rem 1.2rem;
-    border: 1px solid var(--chimera-border);
-    border-radius: var(--chimera-radius);
-    background: var(--chimera-surface);
-}
-
-.chimera-home__feature h3 {
-    margin: 0.65rem 0 0.3rem;
-    font-size: 1rem;
-}
-
-.chimera-home__feature p {
-    margin: 0;
-    color: var(--chimera-text-muted);
-    font-size: 0.9rem;
-}
-
-.chimera-home__feature-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: var(--chimera-radius);
-    background: rgba(var(--chimera-accent-rgb), 0.12);
-    color: var(--chimera-accent-ink);
-}
-
-.chimera-home__start {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: 0.75rem;
-}
-
-.chimera-home__start-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--chimera-border);
-    border-radius: var(--chimera-radius);
-    background: var(--chimera-surface);
-    color: var(--chimera-text);
-    text-decoration: none;
-    transition: border-color var(--chimera-transition);
-}
-
-.chimera-home__start-card:hover,
-.chimera-home__start-card:focus-visible {
-    border-color: var(--chimera-accent);
-    color: var(--chimera-text);
-}
-
-.chimera-home__start-title {
-    color: var(--chimera-accent-ink);
-    font-weight: 600;
-}
-
-.chimera-home__start-text {
-    color: var(--chimera-text-muted);
-    font-size: 0.875rem;
-}
-
-@media (max-width: 767.98px) {
-    .chimera-home__hero-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 2rem 1rem;
-    }
-
-    .chimera-home__mark {
-        width: 72px;
-        height: 72px;
-    }
-
-    .chimera-home__title {
-        font-size: 1.9rem;
-    }
-
-    .chimera-home__intro {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-/* ---------------------------------------------------------------------------
    Pipeline (HTML, wraps on narrow screens)
    ------------------------------------------------------------------------- */
 
@@ -506,6 +286,22 @@
 
 .chimera-docs__search input {
     padding-left: 1.85rem;
+    padding-right: 2rem;
+}
+
+.chimera-docs__search kbd {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    border: 1px solid var(--chimera-border);
+    background: var(--chimera-surface-2);
+    color: var(--chimera-text-muted);
+    font-size: 0.7rem;
+}
+
+.chimera-docs__search input:focus ~ kbd {
+    display: none;
 }
 
 .chimera-docs__empty {
@@ -513,16 +309,70 @@
 }
 
 .chimera-docs__group + .chimera-docs__group {
-    margin-top: 1rem;
+    margin-top: 0.25rem;
 }
 
-.chimera-docs__group-title {
+.chimera-docs__toc-title {
     margin-bottom: 0.35rem;
-    color: var(--chimera-text-muted);
-    font-size: 0.72rem;
+    color: var(--chimera-heading);
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+}
+
+.chimera-docs__group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.35rem 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--chimera-heading);
+    font-weight: 700;
+    text-align: left;
+}
+
+.chimera-docs__group-toggle svg {
+    color: var(--chimera-text-muted);
+    font-size: 0.7rem;
+    transition: transform var(--chimera-transition);
+}
+
+.chimera-docs__group-toggle[aria-expanded="false"] svg {
+    transform: rotate(-90deg);
+}
+
+.chimera-docs__group-toggle:focus-visible,
+.chimera-picture__open:focus-visible,
+.chimera-doc-code__bar button:focus-visible {
+    outline: 2px solid var(--chimera-accent);
+    outline-offset: 2px;
+}
+
+.chimera-docs__results a {
+    padding: 0.5rem 0.6rem;
+}
+
+.chimera-docs__result-title,
+.chimera-docs__result-text {
+    display: block;
+}
+
+.chimera-docs__result-title {
+    color: var(--chimera-heading);
+    font-weight: 600;
+}
+
+.chimera-docs__result-text {
+    color: var(--chimera-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.chimera-docs__results mark {
+    padding: 0;
+    background: rgba(var(--chimera-yellow-rgb), 0.3);
+    color: inherit;
 }
 
 .chimera-docs__nav ul,
@@ -558,6 +408,11 @@
     font-size: 0.83rem;
 }
 
+.chimera-docs__toc a[aria-current] {
+    border-left-color: var(--chimera-accent);
+    color: var(--chimera-accent-ink);
+}
+
 .chimera-docs__article {
     min-width: 0;
     padding: 1.75rem 2rem 1.5rem;
@@ -569,11 +424,8 @@
 
 .chimera-docs__crumb {
     margin-bottom: 0.25rem;
-    color: var(--chimera-accent-ink);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    color: var(--chimera-text-muted);
+    font-size: 0.85rem;
 }
 
 .chimera-docs__pager {
@@ -586,6 +438,9 @@
 }
 
 .chimera-docs__pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 600;
     text-decoration: none;
 }
@@ -709,12 +564,27 @@
     background: var(--chimera-surface-2);
 }
 
-.chimera-doc-code__lang {
-    padding: 0.25rem 0.75rem;
+.chimera-doc-code__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.4rem 0.2rem 0.75rem;
     border-bottom: 1px solid var(--chimera-border);
     color: var(--chimera-text-muted);
-    font-family: var(--chimera-font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
+}
+
+.chimera-doc-code__bar button {
+    padding: 0.15rem 0.45rem;
+    border: 0;
+    border-radius: var(--chimera-radius-sm);
+    background: none;
+    color: inherit;
+}
+
+.chimera-doc-code__bar button:hover {
+    background: var(--chimera-surface-3);
+    color: var(--chimera-strong);
 }
 
 .chimera-doc-code pre {
@@ -749,6 +619,30 @@
     background: rgba(var(--chimera-accent-rgb), 0.08);
 }
 
+.chimera-doc-note__label {
+    margin-bottom: 0.25rem;
+    color: var(--chimera-accent-ink);
+    font-weight: 700;
+}
+
+.chimera-doc-note.is-tip {
+    border-left-color: var(--chimera-green);
+    background: rgba(var(--chimera-green-rgb), 0.1);
+}
+
+.chimera-doc-note.is-tip .chimera-doc-note__label {
+    color: var(--chimera-green-ink);
+}
+
+.chimera-doc-note.is-warning {
+    border-left-color: var(--chimera-orange);
+    background: rgba(var(--chimera-orange-rgb), 0.1);
+}
+
+.chimera-doc-note.is-warning .chimera-doc-note__label {
+    color: var(--chimera-orange-ink);
+}
+
 .chimera-doc-note > :last-child {
     margin-bottom: 0;
 }
@@ -772,5 +666,213 @@
 .chimera-demo__caption {
     margin-top: 0.5rem;
     color: var(--chimera-text-muted);
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Screenshots and the full-size view
+   ------------------------------------------------------------------------- */
+
+.chimera-picture {
+    margin: 1.25rem 0 1.5rem;
+}
+
+.chimera-picture__open {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--chimera-border-strong);
+    border-radius: var(--chimera-radius);
+    background: #002b36;
+    cursor: zoom-in;
+}
+
+.chimera-picture__open img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chimera-picture__hint {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--chimera-radius-sm);
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity var(--chimera-transition);
+}
+
+.chimera-picture__open:hover .chimera-picture__hint,
+.chimera-picture__open:focus-visible .chimera-picture__hint {
+    opacity: 1;
+}
+
+.chimera-picture figcaption {
+    margin-top: 0.5rem;
+    color: var(--chimera-text-muted);
+    font-size: 0.85rem;
+}
+
+.chimera-lightbox {
+    max-width: min(96vw, 1800px);
+    max-height: 96vh;
+    padding: 0;
+    border: 0;
+    border-radius: var(--chimera-radius);
+    background: #002b36;
+    cursor: zoom-out;
+}
+
+.chimera-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+}
+
+.chimera-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 96vh;
+    object-fit: contain;
+}
+
+.chimera-lightbox button {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Charts (same tokens as the diagrams): text in ink colours, marks in the series colour
+   ------------------------------------------------------------------------- */
+
+.chimera-chart-title {
+    margin-bottom: 0.15rem;
+    color: var(--chimera-heading);
+    font-weight: 700;
+}
+
+.chimera-chart-grid {
+    stroke: var(--chimera-border);
+    stroke-width: 1;
+}
+
+.chimera-chart-tick,
+.chimera-chart-value,
+.chimera-chart-name {
+    fill: var(--chimera-text-muted);
+    font-size: 13px;
+}
+
+.chimera-chart-value {
+    fill: var(--chimera-heading);
+    font-weight: 700;
+}
+
+.chimera-chart-name {
+    fill: var(--chimera-text);
+}
+
+.chimera-chart-bar {
+    fill: var(--chimera-accent);
+}
+
+.chimera-chart-bar.is-before {
+    fill: var(--chimera-text-muted);
+    opacity: 0.55;
+}
+
+.chimera-chart-range {
+    stroke: var(--chimera-heading);
+    stroke-width: 1.5;
+}
+
+.chimera-chart-line {
+    fill: none;
+    stroke-width: 2;
+}
+
+.chimera-chart-line.is-windows,
+.chimera-chart-dot.is-windows {
+    stroke: var(--chimera-accent);
+}
+
+.chimera-chart-line.is-linux,
+.chimera-chart-dot.is-linux {
+    stroke: var(--chimera-orange);
+}
+
+.chimera-chart-dot {
+    fill: var(--chimera-surface);
+    stroke-width: 2.5;
+}
+
+.chimera-chart-hit {
+    fill: transparent;
+}
+
+.chimera-chart-hit:hover + .chimera-chart-dot {
+    stroke-width: 5;
+}
+
+/* ---------------------------------------------------------------------------
+   The documentation map: groups of pages with one line on each
+   ------------------------------------------------------------------------- */
+
+.chimera-map {
+    margin: 0 0 1.5rem;
+}
+
+.chimera-map section {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--chimera-border);
+}
+
+.chimera-map h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.chimera-map dl {
+    margin: 0;
+}
+
+.chimera-map dt a {
+    text-decoration: none;
+}
+
+.chimera-map dd {
+    margin: 0 0 0.6rem;
+    color: var(--chimera-text-muted);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 767.98px) {
+    .chimera-map section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+}
+
+.chimera-docs__edition {
+    margin: 2rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--chimera-border);
     font-size: 0.9rem;
 }

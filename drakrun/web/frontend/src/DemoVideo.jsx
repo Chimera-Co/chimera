@@ -23,9 +23,11 @@ export function DemoVideo({ caption = true }) {
             </video>
             {caption && (
                 <figcaption className="chimera-demo__caption">
-                    Platform walkthrough (10 min): uploading a sample, the live
-                    VM view, the report with its verdict and threat
-                    intelligence, static analysis and the evasion self-test.
+                    Platform walkthrough (10 min), recorded on 31 October 2026:
+                    uploading a sample, the live view, the report, static
+                    analysis and the evasion self-test. The console has changed
+                    since. The self-test score of 100 in the video uses the old
+                    scale; on the current one the Windows guest has 61.3.
                 </figcaption>
             )}
         </figure>

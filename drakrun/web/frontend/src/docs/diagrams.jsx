@@ -1,4 +1,16 @@
 import { DemoVideo } from "../DemoVideo.jsx";
+import { ExposureHistory, PlatformChart, ReliabilityChart } from "./charts.jsx";
+import {
+    AlertFlow,
+    GuideMap,
+    LifecycleDiagram,
+    PerdedorFlow,
+    PerdedorModel,
+    TrustDiagram,
+    VerdictDiagram,
+    ViewDiagram,
+} from "./figures.jsx";
+import { Arrow, ArrowMarker, Box } from "./svg.jsx";
 
 /**
  * Diagrams shared by the Home page and the docs (```diagram <name>``` in a Markdown page).
@@ -27,14 +39,14 @@ export const PIPELINE_STEPS = [
         text: "Logs are split and indexed, the process tree and behaviour summary are built, capa maps behaviour to ATT&CK, and memory dumps are scanned for unpacked code.",
     },
     {
-        name: "Verdict",
-        where: "Classifier process",
-        text: "Dynamic and static features go to the models; their scores are fused into one label with per-part explanations.",
-    },
-    {
         name: "Threat intel",
         where: "Host intel worker",
-        text: "Hashes and network indicators are checked against offline feeds, Maltrail family/APT trails and, when enabled, VirusTotal (lookups only, never uploads).",
+        text: "Hashes and network indicators are checked against offline feeds, Maltrail family/APT trails and, when enabled, online services (lookups only, never uploads).",
+    },
+    {
+        name: "Verdict",
+        where: "Four engines",
+        text: "Classifier, analyst rules, evidence engine and threat intelligence answer separately. Run quality is checked, then the answers become one verdict with reasons.",
     },
     {
         name: "Report",
@@ -70,58 +82,6 @@ export function PipelineDiagram({ compact = false }) {
                 </li>
             ))}
         </ol>
-    );
-}
-
-function Box({ x, y, w, h = 60, title, sub, tone = "" }) {
-    return (
-        <g className={`chimera-svg-box ${tone}`}>
-            <rect x={x} y={y} width={w} height={h} rx="6" />
-            <text
-                x={x + w / 2}
-                y={y + (sub ? h / 2 - 5 : h / 2 + 5)}
-                className="chimera-svg-title"
-            >
-                {title}
-            </text>
-            {sub ? (
-                <text
-                    x={x + w / 2}
-                    y={y + h / 2 + 14}
-                    className="chimera-svg-sub"
-                >
-                    {sub}
-                </text>
-            ) : null}
-        </g>
-    );
-}
-
-function Arrow({ d, dashed = false, blocked = false }) {
-    return (
-        <path
-            d={d}
-            className={`chimera-svg-arrow ${dashed ? "is-dashed" : ""} ${blocked ? "is-blocked" : ""}`}
-            markerEnd={blocked ? undefined : "url(#chimera-arrowhead)"}
-        />
-    );
-}
-
-function ArrowMarker() {
-    return (
-        <defs>
-            <marker
-                id="chimera-arrowhead"
-                viewBox="0 0 10 10"
-                refX="9"
-                refY="5"
-                markerWidth="7"
-                markerHeight="7"
-                orient="auto-start-reverse"
-            >
-                <path d="M0 0 L10 5 L0 10 z" className="chimera-svg-head" />
-            </marker>
-        </defs>
     );
 }
 
@@ -190,7 +150,7 @@ export function ArchitectureDiagram() {
                         y={44}
                         w={164}
                         title="Results store"
-                        sub="/var/lib/drakrun"
+                        sub="files, PostgreSQL"
                     />
                     <Arrow d="M210 74 L258 74" />
                     <Arrow d="M462 74 L510 74" />
@@ -430,4 +390,15 @@ export const DIAGRAMS = {
     pipeline: PipelineDiagram,
     architecture: ArchitectureDiagram,
     containment: ContainmentDiagram,
+    view: ViewDiagram,
+    lifecycle: LifecycleDiagram,
+    trust: TrustDiagram,
+    verdict: VerdictDiagram,
+    alerts: AlertFlow,
+    "perdedor-flow": PerdedorFlow,
+    "perdedor-model": PerdedorModel,
+    "exposure-history": ExposureHistory,
+    reliability: ReliabilityChart,
+    platforms: PlatformChart,
+    "guide-map": GuideMap,
 };

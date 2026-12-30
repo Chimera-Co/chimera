@@ -88,7 +88,7 @@ it("renders links by kind and never turns unknown targets into links", () => {
     );
     expect(screen.getByRole("link", { name: "here" })).toHaveAttribute(
         "href",
-        "#top",
+        "/#top", // a router link: a bare "#top" would leave the page on the hash-routed site
     );
     expect(screen.queryByRole("link", { name: "bad" })).toBeNull();
 });
@@ -117,4 +117,15 @@ it("renders a known diagram and names an unknown one", () => {
 it("makes stable heading ids", () => {
     expect(slugify("1. Host and Xen")).toBe("1-host-and-xen");
     expect(slugify("What `capa` finds")).toBe("what-capa-finds");
+});
+
+it("renders pictures with a caption, callouts and a copy button", () => {
+    show(
+        "![A **real** report](report.webp)\n\n> [!WARNING]\n> Mind the gap.\n\n```bash\nls\n```\n",
+    );
+    const img = screen.getByRole("img", { name: "A real report" });
+    expect(img.getAttribute("src")).toContain("docs-img/report.webp");
+    expect(screen.getByText("Warning")).toBeInTheDocument();
+    expect(screen.getByText("Mind the gap.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Copy/ })).toBeInTheDocument();
 });

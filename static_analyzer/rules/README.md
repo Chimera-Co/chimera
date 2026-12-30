@@ -2,7 +2,7 @@
 
 Each folder is one ruleset: its upstream repository as a **git submodule** in `<name>/upstream/`, checked out at the
 commit pinned in `<name>/SOURCE.json` (source URL, commit, archive SHA-256, licence, SHA-256 of every rule file).
-Clone with `git clone --recursive` (or run `git submodule update --init --recursive`); a GitHub "Download ZIP" has
+After cloning, run `git submodule update --init` with the rule paths (see the main README; the `perdedor` submodule is private); a GitHub "Download ZIP" has
 no submodule contents, and the image build then fails on zero rules. The image build compiles
 everything here into `/opt/chimera-static/rules.yarc` (`chimera_static.rules_build`) and **fails** on zero
 rules or a compile error. `static.json` reports the rule count and pins under `universal.yara_ruleset`.

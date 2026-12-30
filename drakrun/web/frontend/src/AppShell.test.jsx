@@ -74,11 +74,15 @@ it("opens Home from the logo and the docs from the sidebar", () => {
         </MemoryRouter>,
     );
     expect(
-        screen.queryByRole("heading", { name: "What CHIMERA is" }),
+        screen.queryByRole("heading", {
+            name: "Watch malware from outside its machine",
+        }),
     ).toBeNull();
     fireEvent.click(screen.getByRole("link", { name: /CHIMERA/ }));
     expect(
-        screen.getByRole("heading", { name: "What CHIMERA is" }),
+        screen.getByRole("heading", {
+            name: "Watch malware from outside its machine",
+        }),
     ).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Main" });
     expect(within(nav).getByRole("link", { name: "Home" })).toHaveClass(

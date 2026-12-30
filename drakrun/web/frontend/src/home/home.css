@@ -1,0 +1,328 @@
+/* Home page: one real run seen from both sides, then what the platform does with it. */
+
+.home {
+    --home-width: 72rem;
+}
+
+.home__band {
+    padding: 4rem 1.5rem;
+}
+
+.home__band--tight {
+    padding-top: 0;
+}
+
+.home__band--quiet {
+    background: var(--chimera-surface);
+    border-block: 1px solid var(--chimera-border);
+}
+
+.home__inner {
+    max-width: var(--home-width);
+    margin: 0 auto;
+}
+
+.home h2 {
+    max-width: 24ch;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.home__lead {
+    max-width: 62ch;
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
+}
+
+/* ------------------------------------------------------------------ opening */
+
+.home__hero {
+    padding: 4.5rem 1.5rem 0;
+    background: var(--chimera-shell);
+    color: var(--chimera-shell-text);
+}
+
+.home__hero h1 {
+    max-width: 17ch;
+    margin: 0 0 1.25rem;
+    color: var(--chimera-shell-strong);
+    font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+.home__hero-text {
+    max-width: 58ch;
+    margin: 0 0 1.75rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+.home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.home__edition {
+    margin: 1rem 0 0;
+    color: var(--chimera-shell-muted);
+    font-size: 0.9rem;
+}
+
+.home__edition a {
+    color: var(--chimera-shell-strong);
+}
+
+.home__actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+}
+
+.home__ghost {
+    border: 1px solid rgba(var(--chimera-shell-line-rgb), 0.45);
+    color: var(--chimera-shell-strong);
+}
+
+.home__ghost:hover,
+.home__ghost:focus-visible {
+    border-color: var(--chimera-shell-strong);
+    color: var(--chimera-shell-strong);
+    background: rgba(var(--chimera-shell-line-rgb), 0.12);
+}
+
+/* ------------------------------------------------- one run, from both sides */
+
+.sides {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    margin-top: 3.5rem;
+    border: 1px solid rgba(var(--chimera-shell-line-rgb), 0.28);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--chimera-shell-deep);
+}
+
+.sides > div {
+    min-width: 0;
+    padding: 1.5rem 1.6rem 1.9rem;
+}
+
+/* the line between the two halves is the hypervisor */
+.sides__watch {
+    position: relative;
+    border-left: 6px solid var(--chimera-accent);
+    background: rgba(var(--chimera-accent-rgb), 0.08);
+}
+
+.sides h2 {
+    max-width: none;
+    margin: 0 0 0.2rem;
+    color: var(--chimera-shell-strong);
+    font-size: 1.1rem;
+    letter-spacing: 0;
+}
+
+.sides__note {
+    margin: 0 0 1.1rem;
+    color: var(--chimera-shell-muted);
+    font-size: 0.9rem;
+}
+
+.sides__find {
+    margin: 0;
+}
+
+.sides__find div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.62rem 0;
+    border-top: 1px solid rgba(var(--chimera-shell-line-rgb), 0.16);
+}
+
+.sides__find dt {
+    font-weight: 400;
+}
+
+.sides__find dd {
+    margin: 0;
+    color: var(--chimera-shell-strong);
+}
+
+.sides__log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sides__log li {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: baseline;
+    padding: 0.44rem 0;
+    border-top: 1px solid rgba(var(--chimera-shell-line-rgb), 0.16);
+    animation: side-event 260ms ease-out both;
+    animation-delay: calc(400ms + var(--n) * 230ms);
+}
+
+.sides__log time {
+    color: var(--chimera-shell-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sides__log b {
+    color: var(--chimera-shell-strong);
+    font-weight: 600;
+}
+
+.sides__log span {
+    color: var(--chimera-shell-muted);
+    font-size: 0.85rem;
+}
+
+.sides__log li.is-critical b::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--chimera-red);
+}
+
+@keyframes side-event {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sides__log li {
+        animation: none;
+    }
+}
+
+/* --------------------------------------------------------- picture and words */
+
+.home__shot .chimera-picture {
+    margin: 0;
+}
+
+.home__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+.home__pair + .home__pair {
+    margin-top: 4rem;
+}
+
+.home__pair--flip > :first-child {
+    order: 2;
+}
+
+.home__pair--flip {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+}
+
+.home__pair p {
+    max-width: 52ch;
+}
+
+.home__pair .chimera-picture {
+    margin: 0;
+}
+
+.home__more {
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ numbers */
+
+.home__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0 2.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.home__facts div {
+    padding: 1rem 0;
+    border-top: 2px solid var(--chimera-border-strong);
+}
+
+.home__facts dt {
+    color: var(--chimera-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.home__facts dd {
+    margin: 0.2rem 0 0;
+}
+
+.home .chimera-demo {
+    max-width: none;
+    margin: 0;
+}
+
+@media (max-width: 899.98px) {
+    .home__band {
+        padding: 2.75rem 1rem;
+    }
+
+    .home__band--tight {
+        padding-top: 0;
+    }
+
+    .home__hero {
+        padding: 2.75rem 1rem 0;
+    }
+
+    .sides,
+    .home__pair,
+    .home__pair--flip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .sides {
+        gap: 0;
+        margin-top: 2.25rem;
+    }
+
+    .home__pair--flip > :first-child {
+        order: 0;
+    }
+
+    .sides__watch {
+        border-left: 0;
+        border-top: 6px solid var(--chimera-accent);
+    }
+}
+
+@media (max-width: 479.98px) {
+    .sides > div {
+        padding: 1.1rem 1rem 1.3rem;
+    }
+
+    .sides__log li {
+        grid-template-columns: 2.8rem minmax(0, 1fr);
+    }
+
+    .sides__log span {
+        grid-column: 2;
+    }
+}

@@ -4,16 +4,15 @@
 
 # CHIMERA
 
-**An agentless malware sandbox that watches samples from outside the operating system.**
-
-Xen + DRAKVUF virtual-machine introspection · a network-less static-analysis VM · a fused machine-learning verdict ·
-threat intelligence · one analyst console
+**A malware sandbox that watches from outside the machine it runs the malware in.**
 
 [**Documentation**](https://chimera-co.github.io/chimera/) ·
-[**Demo video**](https://chimera-co.github.io/chimera/) ·
+[Tour in pictures](https://chimera-co.github.io/chimera/#/docs/tour) ·
 [Build guide](https://chimera-co.github.io/chimera/#/docs/build-host-xen) ·
-[Architecture](https://chimera-co.github.io/chimera/#/docs/architecture) ·
-[PERDEDOR](https://github.com/Chimera-Co/perdedor)
+[Measured results](https://chimera-co.github.io/chimera/#/docs/results) ·
+[Security model](https://chimera-co.github.io/chimera/#/docs/security-model)
+
+![Report of an AgentTesla run in the current version](drakrun/web/frontend/public/docs-img/report.webp)
 
 </div>
 
@@ -27,8 +26,14 @@ the detonation ends, a classifier fuses the behaviour and the static findings in
 checked against threat-intelligence sources, and the console shows the whole result in one report.
 
 CHIMERA builds on [DRAKVUF Sandbox](https://github.com/CERT-Polska/drakvuf-sandbox) by CERT Polska and keeps its
-licence. **PERDEDOR**, the companion sandbox-evasion self-test suite, measures how much a golden image still looks
-like a sandbox and drives the guest hardening.
+licence. [**PERDEDOR**](https://chimera-co.github.io/chimera/#/docs/perdedor), the companion sandbox self-test,
+measures how much of a guest evasive malware could still notice.
+
+> [!NOTE]
+> **This repository holds version 1.0 (8 November 2026).** Development continued in private. The pictures here and the
+> console pages of the documentation show the current version, which adds sign-in, cases, alerts, search, more engines
+> and an integration API. [Editions and source](https://chimera-co.github.io/chimera/#/docs/editions) lists the
+> differences. The build guide is written for the source in this repository.
 
 ## See it in action
 
@@ -38,7 +43,7 @@ like a sandbox and drives the guest hardening.
 static analysis and the evasion self-test. Click to watch it on the documentation site; the 1080p file is attached to
 the [demo release](https://github.com/Chimera-Co/chimera/releases/tag/demo-2026-10-31).*
 
-## Features
+## Features of version 1.0
 
 | | |
 |---|---|
@@ -78,16 +83,18 @@ Every analysis gets a fresh guest from a snapshot; the static pass and the deton
 waits for both. Details: [architecture](https://chimera-co.github.io/chimera/#/docs/architecture) and
 [network containment](https://chimera-co.github.io/chimera/#/docs/build-network).
 
-## Screenshots
+## The current version in pictures
 
 | | |
 |---|---|
-| ![Home page](.github/screenshots/home.png) | ![Submitting a sample](.github/screenshots/upload.png) |
-| **Home**: what CHIMERA is and how an analysis flows | **Upload**: guest OS, analysis time, options |
-| ![Analysis report](.github/screenshots/report.png) | ![Evasion scan](.github/screenshots/evasion-scan.png) |
-| **Report**: verdict, threat intel, process tree (benign installer shown) | **Evasion scan**: PERDEDOR, al-khaser and Pafish on the hardened image |
-| ![Verification runs](.github/screenshots/verification-runs.png) | ![Documentation](.github/screenshots/docs.png) |
-| **Verification runs**: hardening scores over time | **Docs**: the same pages as the documentation site |
+| ![Behaviour graph](drakrun/web/frontend/public/docs-img/graph.webp) | ![Case](drakrun/web/frontend/public/docs-img/case.webp) |
+| **Behaviour graph**: processes, what they touched and the findings | **Case**: files, runs, one verdict and how they relate |
+| ![Dashboard](drakrun/web/frontend/public/docs-img/dashboard.webp) | ![Network](drakrun/web/frontend/public/docs-img/report-network.webp) |
+| **Dashboard**: volume, verdicts and turnaround over 30 days | **Network**: who a sample tried to contact, inside a simulated internet |
+| ![Decompiled code](drakrun/web/frontend/public/docs-img/report-code.webp) | ![Evasion scan](drakrun/web/frontend/public/docs-img/scan.webp) |
+| **Code**: a .NET sample as C# | **Evasion scan**: PERDEDOR's score of the Windows guest |
+
+More in the [tour](https://chimera-co.github.io/chimera/#/docs/tour).
 
 ## What has been measured
 
@@ -99,12 +106,9 @@ Results recorded on the development host; each links to its evidence.
 - **Reliability.** A guest freeze under DRAKVUF's altp2m was traced to a deadlock between Xen and QEMU and fixed with a
   small Xen patch ([root cause](docs/chimera/vm-freeze-root-cause.md)); a DRAKVUF use-after-free found here was fixed
   upstream ([tklengyel/drakvuf#1886](https://github.com/tklengyel/drakvuf/pull/1886)).
-- **Hardening.** On the Windows golden image the PERDEDOR v1 check score rose from 89.48 to 100.0 and al-khaser
-  detections fell from 26–27 to 20 per scan ([design and remaining detections](docs/chimera/hardening-design.md)).
-  PERDEDOR v2 scores far more strictly: its exposure score estimates the share of known evasive malware that would run
-  normally. With DRAKVUF attached the image scored 22.8/100, 24.6 after usage traces were added and 38.55 after firmware and browser-use changes (9 Nov). Firmware,
-  hardware and network identity are the largest remaining losses ([how the score works](https://chimera-co.github.io/perdedor/SCORING/)); on the Linux image
-  the evasion score rose from 70.44 to 97.42 ([Linux sandbox](docs/chimera/linux-sandbox.md)).
+- **Hardening.** PERDEDOR estimates the share of known evasive malware that would run normally. With DRAKVUF attached
+  the Windows guest went from 22.8 (9 November) to 61.3 (4 December 2026) and the Linux guest from 19.1 to 52.9. Both
+  are still below the warning line of 70 ([scores and method](https://chimera-co.github.io/chimera/#/docs/results)).
 - **Limits** are written down too: [limitations and future scope](https://chimera-co.github.io/chimera/#/docs/limitations).
 
 ## Getting started
@@ -113,11 +117,14 @@ CHIMERA needs a bare-metal Intel host with VT-x and EPT, Xen 4.19 and Debian 12.
 macOS hosts do not work, because DRAKVUF needs the hardware virtualisation features directly.
 
 ```bash
-git clone --recursive https://github.com/Chimera-Co/chimera.git
+git clone https://github.com/Chimera-Co/chimera.git
+cd chimera
+git submodule update --init drakrun/data/capa-rules static_analyzer/capa-rules \
+    static_analyzer/malduck-modules static_analyzer/rules/reversinglabs/upstream
 ```
 
-Use `--recursive`: DRAKVUF, PERDEDOR, the capa rules and the YARA rules are git submodules, and a "Download ZIP" of
-this page does not contain them.
+Do not use `--recursive`: the `perdedor` submodule is private and stops the clone. The sandbox works without it; only
+the PERDEDOR scans are missing. A "Download ZIP" of this page has no submodules at all.
 
 The [build guide](https://chimera-co.github.io/chimera/#/docs/build-host-xen) goes from a blank Debian host to a working
 sandbox: [Xen](https://chimera-co.github.io/chimera/#/docs/build-host-xen),
@@ -138,7 +145,7 @@ sandbox: [Xen](https://chimera-co.github.io/chimera/#/docs/build-host-xen),
 | `static_analyzer/` | The static analyzer (runs in the isolated static VM), its YARA and capa rule submodules, and its image |
 | `classifier/` | Training, calibration and packaging of the verdict models ([RETRAIN.md](classifier/RETRAIN.md)) |
 | `scripts/chimera/` | Host setup: containment, guest hardening, Linux and static VMs, systemd units, evaluation tooling |
-| `perdedor/` | [PERDEDOR](https://github.com/Chimera-Co/perdedor) submodule: the sandbox-evasion self-test suite |
+| `perdedor/` | PERDEDOR submodule (private): the sandbox self-test, [documented here](https://chimera-co.github.io/chimera/#/docs/perdedor) |
 | `drakvuf/` | DRAKVUF submodule |
 | `docs/chimera/` | Engineering notes: designs, test results, threat model, root-cause write-ups |
 | `test/` | Unit and integration tests |

@@ -5,6 +5,7 @@ import {
     faBook,
     faCodeBranch,
     faHouse,
+    faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 
 import "startbootstrap-sb-admin/dist/css/styles.css";
@@ -25,6 +26,8 @@ function ScrollToTop() {
 }
 
 export default function SiteApp() {
+    const { pathname } = useLocation();
+    const onPerdedor = pathname === "/docs/perdedor";
     return (
         <div className="chimera-site">
             <ScrollToTop />
@@ -42,9 +45,17 @@ export default function SiteApp() {
                         <FontAwesomeIcon icon={faHouse} />
                         <span>Home</span>
                     </NavLink>
-                    <NavLink to="/docs" className="chimera-site__link">
+                    <NavLink
+                        to="/docs"
+                        end={onPerdedor}
+                        className="chimera-site__link"
+                    >
                         <FontAwesomeIcon icon={faBook} />
                         <span>Docs</span>
+                    </NavLink>
+                    <NavLink to="/docs/perdedor" className="chimera-site__link">
+                        <FontAwesomeIcon icon={faShieldHalved} />
+                        <span>PERDEDOR</span>
                     </NavLink>
                     <a href={REPO_URL} className="chimera-site__link">
                         <FontAwesomeIcon icon={faCodeBranch} />
@@ -56,20 +67,42 @@ export default function SiteApp() {
             <main className="chimera-site__main">
                 <Routes>
                     <Route path="/" element={<HomePage site />} />
-                    <Route path="/docs" element={<DocsPage />} />
-                    <Route path="/docs/:slug" element={<DocsPage />} />
+                    <Route path="/docs" element={<DocsPage site />} />
+                    <Route path="/docs/:slug" element={<DocsPage site />} />
                     <Route path="*" element={<HomePage site />} />
                 </Routes>
             </main>
             <footer className="chimera-site__footer">
-                CHIMERA builds on{" "}
-                <a href="https://github.com/CERT-Polska/drakvuf-sandbox">
-                    DRAKVUF Sandbox
-                </a>{" "}
-                by CERT Polska and{" "}
-                <a href="https://github.com/tklengyel/drakvuf">DRAKVUF</a> by
-                Tamas K Lengyel.{" "}
-                <a href={REPO_URL}>Source and licence on GitHub</a>.
+                <div className="chimera-site__footer-inner">
+                    <p>
+                        CHIMERA by Mantek Singh Burn, Anusha Tiwari and Shreyas
+                        Tekawade. Built on{" "}
+                        <a href="https://github.com/CERT-Polska/drakvuf-sandbox">
+                            DRAKVUF Sandbox
+                        </a>{" "}
+                        by CERT Polska and{" "}
+                        <a href="https://github.com/tklengyel/drakvuf">
+                            DRAKVUF
+                        </a>{" "}
+                        by Tamas K Lengyel.
+                    </p>
+                    <ul>
+                        <li>
+                            <Link to="/docs/editions">Editions and source</Link>
+                        </li>
+                        <li>
+                            <Link to="/docs/release-notes">Release notes</Link>
+                        </li>
+                        <li>
+                            <Link to="/docs/limitations">Limitations</Link>
+                        </li>
+                        <li>
+                            <a href={`${REPO_URL}/blob/master/LICENSE`}>
+                                Licence
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </footer>
         </div>
     );

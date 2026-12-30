@@ -12,17 +12,11 @@ const home = () =>
         </MemoryRouter>,
     );
 
-it("introduces CHIMERA and PERDEDOR with ways into the app", () => {
+it("says what CHIMERA does, with ways into the app", () => {
     home();
-    expect(
-        screen.getByRole("heading", { level: 1, name: "CHIMERA" }),
-    ).toBeInTheDocument();
-    expect(
-        screen.getByRole("heading", { name: "What CHIMERA is" }),
-    ).toBeInTheDocument();
-    expect(
-        screen.getByRole("heading", { name: "PERDEDOR" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        "Watch malware from outside its machine",
+    );
     expect(
         screen.getByRole("link", { name: /Upload a sample/ }),
     ).toHaveAttribute("href", "/upload");
@@ -34,8 +28,21 @@ it("introduces CHIMERA and PERDEDOR with ways into the app", () => {
         screen.getByRole("link", { name: /^Documentation$/ }),
     ).toHaveAttribute("href", "/docs");
     expect(
-        screen.getByRole("link", { name: /Run a verification scan/ }),
+        screen.getByRole("link", { name: /run a verification scan/ }),
     ).toHaveAttribute("href", "/evasion");
+});
+
+it("shows one recorded run in time order", () => {
+    home();
+    const times = within(screen.getByRole("list", { name: "Recorded events" }))
+        .getAllByRole("listitem")
+        .map((li) => li.querySelector("time").textContent);
+    expect(times.length).toBeGreaterThan(5);
+    const seconds = times.map((v) => {
+        const [m, s] = v.split(":").map(Number);
+        return m * 60 + s;
+    });
+    expect(seconds).toEqual([...seconds].sort((x, y) => x - y));
 });
 
 it("shows the pipeline from upload to report in order", () => {
@@ -53,8 +60,8 @@ it("shows the pipeline from upload to report in order", () => {
         "Static pass",
         "Detonation",
         "Post-processing",
-        "Verdict",
         "Threat intel",
+        "Verdict",
         "Report",
     ]);
 });
@@ -95,11 +102,13 @@ it("documentation-site variant links to GitHub instead of the console", () => {
         screen.getByRole("button", { name: /Watch the demo/ }),
     ).toBeInTheDocument();
     expect(
-        screen.getByRole("link", { name: /Source on GitHub/ }),
+        screen.getByRole("link", { name: /Source of v1.0/ }),
     ).toHaveAttribute("href", "https://github.com/Chimera-Co/chimera");
-    expect(
-        screen.getByRole("link", { name: /PERDEDOR on GitHub/ }),
-    ).toHaveAttribute("href", "https://github.com/Chimera-Co/perdedor");
+    // PERDEDOR's repository is private: the site must send nobody to a page that is not there
+    for (const a of screen.getAllByRole("link"))
+        expect(a.getAttribute("href")).not.toMatch(
+            /Chimera-Co\/perdedor|github\.io\/perdedor/,
+        );
     expect(
         screen.getByRole("link", { name: /^Documentation$/ }),
     ).toHaveAttribute("href", "/docs");

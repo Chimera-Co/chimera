@@ -1,12 +1,22 @@
-import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+    faCheck,
+    faCircleInfo,
+    faCopy,
+    faLightbulb,
+    faTriangleExclamation,
+} from "@fortawesome/free-solid-svg-icons";
+import { Picture } from "./Picture.jsx";
 
 /**
  * A small Markdown renderer for the bundled documentation (src/docs/content/*.md).
  *
  * It builds React elements and never injects HTML, so a page cannot carry markup or scripts. Supported:
  * front matter (`---` key: value `---`), headings #-####, paragraphs, - / 1. lists (nested by indent),
- * fenced code (```lang), ```diagram <name>``` blocks, tables, > quotes, --- rules, and the inline forms
+ * fenced code (```lang), ```diagram <name>``` blocks, a picture on its own line (`![caption](name.webp)`, from
+ * public/docs-img), tables, > quotes (with [!NOTE], [!TIP], [!IMPORTANT] or [!WARNING]), --- rules, and the inline forms
  * `code`, **bold**, *italic* and [text](target). Targets: http(s)/mailto open in a new tab, `slug.md` or
  * `slug.md#anchor` go to another docs page, `#anchor` stays on the page, anything else renders as text.
  */
@@ -33,6 +43,8 @@ export function parseFrontMatter(source) {
 
 const FENCE = /^```\s*([\w-]*)\s*([\w-]*)\s*$/;
 const HEADING = /^(#{1,4})\s+(.*)$/;
+const PICTURE = /^!\[([^\]]+)\]\(([\w-]+\.webp)\)\s*$/;
+const CALLOUT = /^\[!(NOTE|TIP|IMPORTANT|WARNING)\]\s*$/;
 const LIST_ITEM = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
 const TABLE_RULE = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 
@@ -47,6 +59,7 @@ const splitRow = (line) =>
 function startsBlock(line, next) {
     return (
         FENCE.test(line) ||
+        PICTURE.test(line) ||
         HEADING.test(line) ||
         LIST_ITEM.test(line) ||
         line.startsWith(">") ||
@@ -107,6 +120,16 @@ export function parseBlocks(source) {
                 });
             continue;
         }
+        const picture = PICTURE.exec(line);
+        if (picture) {
+            blocks.push({
+                type: "picture",
+                caption: picture[1],
+                name: picture[2],
+            });
+            i += 1;
+            continue;
+        }
         const heading = HEADING.exec(line);
         if (heading) {
             const text = heading[2].trim();
@@ -144,8 +167,11 @@ export function parseBlocks(source) {
                 body.push(lines[i].replace(/^>\s?/, ""));
                 i += 1;
             }
+            const callout = CALLOUT.exec(body[0]);
+            if (callout) body.shift();
             blocks.push({
                 type: "quote",
+                ...(callout ? { tone: callout[1].toLowerCase() } : {}),
                 blocks: parseBlocks(body.join("\n")),
             });
             continue;
@@ -188,7 +214,7 @@ function DocLink({ href, children }) {
                 {children}
             </a>
         );
-    if (/^#[\w-]+$/.test(href)) return <a href={href}>{children}</a>;
+    if (/^#[\w-]+$/.test(href)) return <Link to={href}>{children}</Link>;
     const doc = /^([a-z0-9-]+)\.md(#[\w-]+)?$/.exec(href);
     if (doc)
         return <Link to={`/docs/${doc[1]}${doc[2] || ""}`}>{children}</Link>;
@@ -247,6 +273,40 @@ function ListView({ node, k }) {
     );
 }
 
+const CALLOUTS = {
+    note: [faCircleInfo, "Note"],
+    tip: [faLightbulb, "Tip"],
+    important: [faCircleInfo, "Important"],
+    warning: [faTriangleExclamation, "Warning"],
+};
+
+function Code({ block }) {
+    const [copied, setCopied] = useState(false);
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(block.text);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1600);
+        } catch {
+            setCopied(false); // no clipboard here (plain HTTP): the text can still be selected
+        }
+    };
+    return (
+        <div className="chimera-doc-code">
+            <div className="chimera-doc-code__bar">
+                <span>{block.lang || "text"}</span>
+                <button type="button" onClick={copy}>
+                    <FontAwesomeIcon icon={copied ? faCheck : faCopy} />{" "}
+                    {copied ? "Copied" : "Copy"}
+                </button>
+            </div>
+            <pre>
+                <code>{block.text}</code>
+            </pre>
+        </div>
+    );
+}
+
 function Block({ block, k, diagrams }) {
     switch (block.type) {
         case "heading": {
@@ -255,13 +315,13 @@ function Block({ block, k, diagrams }) {
                 <Tag id={block.id} className="chimera-doc-heading">
                     {renderInline(block.text, k)}
                     {block.level > 1 ? (
-                        <a
+                        <Link
                             className="chimera-doc-anchor"
-                            href={`#${block.id}`}
+                            to={`#${block.id}`}
                             aria-label="Link to this section"
                         >
                             #
-                        </a>
+                        </Link>
                     ) : null}
                 </Tag>
             );
@@ -269,17 +329,14 @@ function Block({ block, k, diagrams }) {
         case "paragraph":
             return <p>{renderInline(block.text, k)}</p>;
         case "code":
+            return <Code block={block} />;
+        case "picture":
             return (
-                <div className="chimera-doc-code">
-                    {block.lang ? (
-                        <div className="chimera-doc-code__lang">
-                            {block.lang}
-                        </div>
-                    ) : null}
-                    <pre>
-                        <code>{block.text}</code>
-                    </pre>
-                </div>
+                <Picture
+                    name={block.name}
+                    caption={renderInline(block.caption, k)}
+                    alt={block.caption.replace(/[`*]/g, "")}
+                />
             );
         case "diagram": {
             const Diagram = diagrams?.[block.name];
@@ -323,7 +380,18 @@ function Block({ block, k, diagrams }) {
             );
         case "quote":
             return (
-                <blockquote className="chimera-doc-note">
+                <blockquote
+                    className={`chimera-doc-note ${block.tone ? `is-${block.tone}` : ""}`}
+                >
+                    {block.tone ? (
+                        <p className="chimera-doc-note__label">
+                            <FontAwesomeIcon
+                                icon={CALLOUTS[block.tone][0]}
+                                aria-hidden="true"
+                            />{" "}
+                            {CALLOUTS[block.tone][1]}
+                        </p>
+                    ) : null}
                     {block.blocks.map((inner, idx) => (
                         <Block
                             key={idx}

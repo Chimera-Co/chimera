@@ -17,6 +17,18 @@ test drakrun/lib/config.py during development.
 import pathlib
 
 import pytest
+
+# PERDEDOR is a private submodule: without it, the files that need its package are left out instead of failing.
+try:
+    import perdedor_common  # noqa: F401
+except ImportError:
+    collect_ignore = [
+        "test_perdedor_linux.py",
+        "test_scoring.py",
+        "test_perdedor_adapter.py",
+        "test_report_generation.py",
+        "test_worker_verify.py",
+    ]
 from pydantic_settings import SettingsConfigDict
 
 from drakrun.lib.config import DrakrunConfig

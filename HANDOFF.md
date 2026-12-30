@@ -8,6 +8,10 @@ know before touching it. Read this first, then [README.md](README.md) and the
 Maintainer: Shreyas Tekawade. The project was built by Shreyas Tekawade, Mantek Singh Burn and Anusha Tiwari; from
 31 October 2026 Shreyas maintains it alone.
 
+> **About this copy.** It describes version 1.0, the last public release. Development continued in private after
+> 8 November 2026; the [documentation](https://chimera-co.github.io/chimera/) describes the current version and
+> [Editions and source](https://chimera-co.github.io/chimera/#/docs/editions) the differences.
+
 ---
 
 ## 1. What the system is, in one screen
@@ -45,7 +49,7 @@ flowchart TB
 - **`scripts/chimera/`**: host tooling. `containment/` (firewall, INetSim, `chimera-net-check`), `arms/` (guest
   hardening experiment arms and `chimera-arm`), `linux/` (Linux guest), `static-vm/` (static VM image and lifecycle),
   `intel/`, `mobsf/`, `patches/` (Xen and DRAKVUF patches), `systemd/` (unit files), `bench/`, `diag/`.
-- **`perdedor/`**: submodule, the evasion self-test suite ([Chimera-Co/perdedor](https://github.com/Chimera-Co/perdedor)).
+- **`perdedor/`**: submodule (private repository), the sandbox self-test ([documentation](https://chimera-co.github.io/chimera/#/docs/perdedor)).
 - **`drakvuf/`**: submodule. The *installed* DRAKVUF on the host is built separately (see §4), not from this pin.
 
 ## 2. Where things stand (8 Nov 2026)

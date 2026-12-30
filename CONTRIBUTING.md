@@ -7,12 +7,14 @@ Thanks for helping. CHIMERA runs live malware, so a few rules matter more here t
 ## Get the code
 
 ```bash
-git clone --recursive https://github.com/Chimera-Co/chimera.git
+git clone https://github.com/Chimera-Co/chimera.git
 cd chimera
+git submodule update --init drakrun/data/capa-rules static_analyzer/capa-rules \
+    static_analyzer/malduck-modules static_analyzer/rules/reversinglabs/upstream
 ```
 
-`--recursive` matters: DRAKVUF, PERDEDOR, the capa rules and the ReversingLabs YARA rules are submodules
-(`git submodule update --init --recursive` fixes a plain clone).
+Do not clone with `--recursive`: the `perdedor` submodule is private and stops the command. This repository holds version
+1.0; [Editions and source](https://chimera-co.github.io/chimera/#/docs/editions) says how it relates to the current one.
 
 ## What you need
 
@@ -29,7 +31,7 @@ cd chimera
 ## Run the tests
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e .
+python3 -m venv .venv && .venv/bin/pip install -r <(grep -v perdedor requirements.txt) pytest
 .venv/bin/python -m pytest --confcutdir=test/unit test/unit       # backend
 cd drakrun/web/frontend && npm ci && npx vitest run && npx eslint src
 ```
